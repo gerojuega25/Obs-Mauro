@@ -1,0 +1,131 @@
+/* RESET */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html,body { height: 100%; }
+body {
+  background: #050507;
+  color: #fff;
+  font-family: Inter, Arial, Helvetica, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+}
+
+/* ROOT */
+.overlay-root { width: 100vw; height: 100vh; display: flex; flex-direction: column; }
+
+/* HEADER */
+.header {
+  height: 160px;
+  width: 100%;
+  background: linear-gradient(90deg,#032f76 0%, #0046d6 50%, #007bff 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 30px rgba(0,60,160,0.28);
+  border-bottom: 4px solid rgba(255,255,255,0.05);
+  z-index: 40;
+}
+.header-inner {
+  width: 92%;
+  max-width: 1820px;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+}
+
+/* CENTRO - nombre + logo */
+.header-center { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+
+.casino-name {
+  width: 520px;
+  max-width: 60vw;
+  filter: drop-shadow(0 0 12px rgba(0,200,255,0.95)) drop-shadow(0 0 28px rgba(0,160,255,0.6));
+  animation: nameFloat 3.8s ease-in-out infinite;
+  z-index: 60;
+}
+
+/* wrap logo (permite luces detrás) */
+.casino-logo-wrap { position: relative; width: 420px; margin-top: -20px; display:flex; align-items:center; justify-content:center; }
+
+.slot-lights {
+  position: absolute;
+  width: 480px;
+  height: 480px;
+  border-radius: 50%;
+  background: conic-gradient(#ffea00,#ff004c,#ffea00,#ff004c);
+  filter: blur(16px) saturate(120%) contrast(110%);
+  opacity: 0.08;          /* leve para estética */
+  z-index: 55;
+  animation: spinLights 2s linear infinite;
+}
+
+/* logo */
+.casino-logo {
+  width: 420px;
+  z-index: 65;
+  filter: drop-shadow(0 0 14px rgba(0,200,255,0.95)) drop-shadow(0 0 30px rgba(0,160,255,0.55));
+  animation: logoBounce 3s cubic-bezier(.22,.9,.3,1) infinite;
+  transform-origin: center;
+}
+
+/* HEADER RIGHT - redes */
+.header-right { display:flex; justify-content:flex-end; }
+.socials { display:flex; gap:18px; align-items:center; }
+.social-item { display:flex; flex-direction:column; align-items:center; gap:6px; text-align:center; color:#e9f6ff; }
+.social-icon { width: 78px; animation: socialPulse 2.6s ease-in-out infinite; filter: drop-shadow(0 0 10px rgba(0,200,255,0.9)); }
+.social-handle { font-size: 12px; color: #dff7ff; letter-spacing: .4px; }
+
+/* MAIN LAYOUT */
+.main { display: grid; grid-template-columns: 70% 30%; width:100%; height: calc(100vh - 160px); }
+
+/* GAME AREA */
+.game-area { padding: 22px; }
+.placeholder { width:100%; height:100%; border: 3px dashed rgba(255,255,255,0.04); display:flex; align-items:center; justify-content:center; color:rgba(255,255,255,0.24); font-weight:700; font-size:22px; text-transform:uppercase; }
+
+/* RIGHT COLUMN: cámara + chat */
+.right-col { padding: 18px; display:flex; flex-direction:column; gap:18px; }
+
+/* CAMERA BOX */
+.camera-box {
+  width: 100%;
+  height: 46%;
+  min-height: 260px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.16));
+  border-radius: 12px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+  border: 1px solid rgba(255,255,255,0.04);
+}
+
+/* inner where you can put the iframe or video element */
+.camera-inner { width: 100%; height: 100%; display:flex; align-items:center; justify-content:center; background: linear-gradient(90deg,#071226,#0b2540); }
+
+.camera-placeholder { color:#cfeffd; opacity:0.95; font-weight:800; letter-spacing:1px; }
+
+/* camera overlay name area */
+.camera-overlay { position:absolute; left:12px; bottom:12px; background: linear-gradient(90deg, rgba(0,200,255,0.18), rgba(0,140,255,0.12)); padding:8px 12px; border-radius:10px; backdrop-filter: blur(4px); border:1px solid rgba(0,160,255,0.18); }
+.camera-name { font-weight:800; color:#eaffff; letter-spacing:1px; text-transform:uppercase; }
+
+/* CHAT BOX */
+.chat-box { flex:1; background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.12)); border-radius:12px; padding:12px; overflow:auto; border:1px solid rgba(255,255,255,0.03); }
+.chat-header { font-weight:800; color:#dff7ff; margin-bottom:10px; }
+.chat-placeholder { color: rgba(255,255,255,0.24); font-weight:700; }
+
+/* ANIMACIONES */
+@keyframes nameFloat { 0% { transform: translateY(0) } 50% { transform: translateY(-10px) } 100% { transform: translateY(0) } }
+@keyframes logoBounce { 0% { transform: translateY(0) } 50% { transform: translateY(-12px) scale(1.02) } 100% { transform: translateY(0) } }
+@keyframes socialPulse { 0% { transform: scale(1); filter: drop-shadow(0 0 10px rgba(0,200,255,0.85)); } 50% { transform: scale(1.08); filter: drop-shadow(0 0 30px rgba(0,200,255,0.95)); } 100% { transform: scale(1); filter: drop-shadow(0 0 10px rgba(0,200,255,0.85)); } }
+@keyframes spinLights { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+/* RESPONSIVE */
+@media (max-width: 1100px) {
+  .casino-name { width: 420px; }
+  .casino-logo { width: 360px; }
+  .social-icon { width: 68px; }
+}
+@media (max-width: 820px) {
+  .header { height: 220px; }
+  .header-inner { grid-template-columns: 1fr; gap:12px; }
+  .main { grid-template-columns: 1fr; height: auto; }
+  .camera-box { min-height: 200px; }
+}
